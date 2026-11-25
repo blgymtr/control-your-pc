@@ -1,19 +1,42 @@
-# Control Your PC
+<p align="center"><img src="docs/icon.png" width="96" alt="Control Your PC logo"></p>
 
-Control your Mac from a Windows PC on the same network. A small, quiet desktop app over SSH.
+<h1 align="center">Control Your PC</h1>
 
-[Türkçe](#türkçe)
+<p align="center">Send commands from your Windows PC to the Terminal on your Mac, and watch them run on both screens.<br>
+A small, quiet desktop app that works over SSH on your own network.</p>
 
-![Overview](docs/overview.png)
+<p align="center"><a href="https://github.com/blgymtr/control-your-pc/releases/latest/download/ControlYourPC.exe"><b>Download ControlYourPC.exe</b></a> · <a href="https://github.com/blgymtr/control-your-pc/releases">All releases</a></p>
+
+![Terminal](docs/terminal.png)
 
 ## What it does
 
 | | |
 | --- | --- |
+| **Terminal** | Type a command on your PC and it runs in a Terminal window on your Mac, where you can see it. The output comes back to the app. Every command you send is kept in a list where you can load it, edit it, run it again or delete it. You can also open a full Mac shell or Claude Code in a window on your PC. |
 | **Overview** | Battery, uptime, free storage. Wake, display off, sleep, keep awake. Volume. Send a notification, open an app or a link on the Mac. Clipboard both ways. |
-| **Terminal** | Opens a Mac shell or Claude Code in a new window on your PC, in a folder you choose. Runs one-off commands inline. |
 | **Files** | Upload to and download from a folder on the Mac. Asks before replacing a file on the Mac and never overwrites a file on your PC. Nothing is ever deleted. |
 | **Screen** | Screenshots of the Mac's display, optionally every 5 seconds. |
+
+![Overview](docs/overview.png)
+
+## Download
+
+1. Download **[ControlYourPC.exe](https://github.com/blgymtr/control-your-pc/releases/latest/download/ControlYourPC.exe)** from the latest release. There is nothing to install; it is a single file.
+2. Open it. Windows may show a blue **"Windows protected your PC"** box because the app isn't signed. Click **More info**, then **Run anyway**.
+
+Needs Windows 10 or 11 with the OpenSSH client and the WebView2 runtime. Both come with Windows 11.
+
+## Setup
+
+1. **On the Mac:** System Settings → General → Sharing → turn on **Remote Login**. Allow only your user.
+2. **In the app, open Setup.** Enter the Mac's Local hostname (shown under Remote Login, e.g. `MacBook.local`) and your Mac username.
+3. Click **Create** to make a key on this PC, then **Add** to put it on your Mac. A window asks for your Mac password once.
+4. Click **Test**. When it turns green, you're ready.
+5. **The first time you send a command,** your Mac asks whether `sshd-keygen-wrapper` may control Terminal. Click **OK**.
+6. Optional: on the Mac, System Settings → Battery → Options → **Wake for network access**, so the Wake button works.
+
+![Setup](docs/setup.png)
 
 ![Files](docs/files.png)
 
@@ -21,67 +44,16 @@ Control your Mac from a Windows PC on the same network. A small, quiet desktop a
 
 - Uses only the OpenSSH client built into Windows (`ssh`, `scp`, `ssh-keygen`).
 - Talks to no server other than your Mac. No accounts, no telemetry.
-- Your Mac password is typed once, into an SSH window, when installing the key. The app never sees or stores it.
-- Settings live in `%USERPROFILE%\.control-your-pc\settings.json`.
+- Your Mac password is typed once, into an SSH window, when adding the key. The app never sees or stores it.
+- Settings and your command list stay on your PC, in `%USERPROFILE%\.control-your-pc`.
 
-## Setup
+## Troubleshooting
 
-1. **On the Mac:** System Settings → General → Sharing → **Remote Login**. Allow only your user.
-2. **In the app (Setup):** enter the Mac's Local hostname (e.g. `MacBook.local`) and your Mac username.
-3. **Create** a key, then **Install** it. A window asks for your Mac password once.
-4. **Test connection.** Green means ready.
-5. Optional: on the Mac, System Settings → Battery → Options → **Wake for network access**, so the Wake button works.
-
-![Setup](docs/setup.png)
-
-## Run
-
-```powershell
-pip install -r requirements.txt
-python control_your_pc.py
-```
-
-Build a single `.exe` (needs PyInstaller):
-
-```powershell
-python build.py
-```
-
-Requires Windows 10/11 with the OpenSSH client and the WebView2 runtime (both are included in Windows 11).
-
-## Notes
-
+- **"Your Mac blocked this" when sending a command:** on the Mac, open System Settings → Privacy & Security → Automation and allow `sshd-keygen-wrapper` to control Terminal.
+- **Commands don't appear on the Mac:** someone has to be logged in on the Mac (the screen can be locked). To run a command without opening Terminal, untick **Show on Mac**.
+- **A command keeps running (top, a server, an editor):** the app stops waiting after a minute and the command keeps running in Terminal on the Mac. The next command opens in a new window.
 - **Screenshots show only the wallpaper:** on the Mac, allow `sshd-keygen-wrapper` under Privacy & Security → Screen & System Audio Recording.
-- **Claude asks you to sign in again over SSH:** tick “Unlock keychain first” in Terminal.
+- **Claude asks you to sign in again over SSH:** tick **Unlock keychain** on the Terminal page.
+- **The Mac can't be reached:** check that both computers are on the same network and that Remote Login is still on. Try the Mac's IP address instead of its name.
 - **Revoke access:** remove the `control-your-pc` line from `~/.ssh/authorized_keys` on the Mac.
-- The Mac's SSH host key is trusted on first connection. If it changes later the app refuses to connect.
-
----
-
-## Türkçe
-
-Aynı ağdaki Mac'ini Windows bilgisayardan yönet. SSH üzerinden çalışan küçük, sade bir masaüstü uygulaması.
-
-**Neler yapar**
-
-- **Overview:** Pil, açık kalma süresi, boş alan. Uyandırma, ekranı kapatma, uyutma, uyanık tutma. Ses düzeyi. Mac'e bildirim gönderme, uygulama ya da bağlantı açma. İki yönlü pano.
-- **Terminal:** Seçtiğin klasörde Mac kabuğunu ya da Claude Code'u bilgisayarında yeni bir pencerede açar. Tek seferlik komutları uygulama içinde çalıştırır.
-- **Files:** Mac'teki bir klasöre dosya gönderir, oradan dosya indirir. Mac'te aynı adlı bir dosyanın üzerine yazmadan önce sorar. Bilgisayarındaki hiçbir dosyanın üzerine yazmaz. Hiçbir dosyayı silmez.
-- **Screen:** Mac ekranının görüntüsünü alır; istersen 5 saniyede bir yeniler.
-
-**Gizlilik**
-
-- Uygulama yalnız Windows'un kendi OpenSSH istemcisini kullanır.
-- Mac'in dışında hiçbir sunucuya bağlanmaz. Hesap ya da telemetri yoktur.
-- Mac parolası, anahtar kurulurken bir kez SSH penceresine yazılır. Uygulama parolayı görmez ve saklamaz.
-
-**Kurulum**
-
-1. Mac'te Sistem Ayarları → Genel → Paylaşma → **Uzaktan Giriş**'i aç.
-2. Uygulamanın Setup ekranında Mac'in yerel adını (ör. `MacBook.local`) ve Mac kullanıcı adını yaz.
-3. **Create** ile anahtar oluştur, **Install** ile Mac'e kur.
-4. **Test connection** ile dene.
-
-**Çalıştırma**
-
-`pip install -r requirements.txt`, ardından `python control_your_pc.py`. Tek dosyalık `.exe` için `python build.py`.
+- The Mac's SSH host key is trusted on first connection. If it changes later, the app refuses to connect.
