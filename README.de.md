@@ -11,6 +11,20 @@ Eine kleine, unauffällige Desktop-App, die über SSH in deinem eigenen Netzwerk
 
 ![Terminal](docs/terminal.png)
 
+*Die Seite Terminal: ein vom PC gesendeter Befehl, seine Ausgabe und die gespeicherte Befehlsliste.*
+
+## Warum es das gibt
+
+Wer von einem Windows-PC aus an einem Mac arbeitet, braucht meist ein Fenster für den Fernzugriff oder ein von Hand eingerichtetes Terminal. Control Your PC deckt die häufigen kleinen Aufgaben mit einer unauffälligen App ab: einen Befehl senden, den man auch auf dem Mac ablaufen sieht, eine Datei verschieben, den Akku prüfen oder einen Screenshot machen. Sie nutzt nur die in Windows eingebauten SSH-Werkzeuge und nichts außerhalb des eigenen Netzwerks.
+
+## Wofür es gut ist
+
+- Befehle auf einem Mac im selben Netzwerk ausführen, ohne zu ihm zu wechseln.
+- Dateien zwischen dem PC und einem Ordner auf dem Mac verschieben, ohne versehentliches Überschreiben oder Löschen.
+- Einen Mac im Blick behalten, der lange Aufgaben erledigt oder als Build- oder Heimserver dient: Akku, Laufzeit, freier Speicher, ein Screenshot.
+- Einen Mac aufwecken, in den Ruhezustand schicken oder wach halten, ohne aufzustehen.
+- Text über die Zwischenablage zwischen beiden Rechnern austauschen oder eine Benachrichtigung, eine App oder einen Link an den Mac senden.
+
 ## Was sie kann
 
 | | |
@@ -21,6 +35,8 @@ Eine kleine, unauffällige Desktop-App, die über SSH in deinem eigenen Netzwerk
 | **Bildschirm** | Screenshots des Mac-Displays, auf Wunsch alle 5 Sekunden. |
 
 ![Übersicht](docs/overview.png)
+
+*Die Seite Übersicht: Akku, Laufzeit, Speicher, Energie-Schaltflächen, Benachrichtigungen, Lautstärke und Zwischenablage.*
 
 ## Download
 
@@ -40,7 +56,11 @@ Erfordert Windows 10 oder 11 mit dem OpenSSH-Client und der WebView2-Runtime. Be
 
 ![Einrichtung](docs/setup.png)
 
+*Die Seite Einrichtung: die Mac-Adresse, der Schlüssel und die vier Schritte zum Verbinden.*
+
 ![Dateien](docs/files.png)
+
+*Die Seite Dateien: Hoch- und Herunterladen zwischen dem PC und einem Ordner auf dem Mac.*
 
 ## Datenschutz
 
@@ -59,3 +79,15 @@ Erfordert Windows 10 oder 11 mit dem OpenSSH-Client und der WebView2-Runtime. Be
 - **Der Mac ist nicht erreichbar:** Prüfe, ob beide Computer im selben Netzwerk sind und die entfernte Anmeldung noch eingeschaltet ist. Versuche es mit der IP-Adresse des Macs statt mit seinem Namen.
 - **Zugriff widerrufen:** Entferne die Zeile `control-your-pc` aus `~/.ssh/authorized_keys` auf dem Mac.
 - Der SSH-Hostschlüssel des Macs wird bei der ersten Verbindung als vertrauenswürdig akzeptiert. Ändert er sich später, verweigert die App die Verbindung.
+
+## Ideen für die Zukunft
+
+- Tests für die SSH- und Parsing-Hilfsfunktionen; das Repository hat derzeit keine.
+- Unterstützung für mehr als einen Mac mit Umschalter (die Einstellungen speichern bisher nur einen Host).
+- Eine Möglichkeit, die Ausgabe lang laufender Befehle live anzuzeigen, statt nach einer Minute aufzuhören zu warten.
+- Ein Linux-Ziel, da die meisten Aufgaben auf SSH und nicht auf Mac-spezifischen Funktionen beruhen.
+- Die exe signieren, damit Windows keine SmartScreen-Warnung zeigt.
+- Die Oberfläche übersetzen (sie ist nur auf Englisch; die README ist übersetzt).
+- Tastenkürzel und eine klarere Fokusreihenfolge für die Barrierefreiheit.
+
+*Das sind Ideen, keine Zusagen.*

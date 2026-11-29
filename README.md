@@ -11,6 +11,20 @@ A small, quiet desktop app that works over SSH on your own network.</p>
 
 ![Terminal](docs/terminal.png)
 
+*The Terminal page: a command sent from the PC, its output, and the saved command list.*
+
+## Why it exists
+
+Working on a Mac from a Windows PC usually means a remote-desktop window or a terminal you set up by hand. Control Your PC covers the common small jobs with one quiet app: send a command that you can also watch run on the Mac, move a file, check the battery or grab a screenshot. It uses only the SSH tools already built into Windows and nothing outside your own network.
+
+## What it is good for
+
+- Running commands on a Mac that sits on the same network, without switching to it.
+- Moving files between the PC and a folder on the Mac, with no accidental overwrites or deletions.
+- Checking on a Mac that runs long jobs or acts as a build or home server: battery, uptime, free storage, a screenshot.
+- Waking, sleeping or keeping awake a Mac from across the room.
+- Passing text between the two machines through the clipboard, or sending a notification, an app or a link to the Mac.
+
 ## What it does
 
 | | |
@@ -21,6 +35,8 @@ A small, quiet desktop app that works over SSH on your own network.</p>
 | **Screen** | Screenshots of the Mac's display, optionally every 5 seconds. |
 
 ![Overview](docs/overview.png)
+
+*The Overview page: battery, uptime, storage, power buttons, notifications, volume and the clipboard.*
 
 ## Download
 
@@ -40,7 +56,11 @@ Needs Windows 10 or 11 with the OpenSSH client and the WebView2 runtime. Both co
 
 ![Setup](docs/setup.png)
 
+*The Setup page: the Mac address, the key and the four steps to connect.*
+
 ![Files](docs/files.png)
+
+*The Files page: upload and download between the PC and a folder on the Mac.*
 
 ## Privacy
 
@@ -59,3 +79,15 @@ Needs Windows 10 or 11 with the OpenSSH client and the WebView2 runtime. Both co
 - **The Mac can't be reached:** check that both computers are on the same network and that Remote Login is still on. Try the Mac's IP address instead of its name.
 - **Revoke access:** remove the `control-your-pc` line from `~/.ssh/authorized_keys` on the Mac.
 - The Mac's SSH host key is trusted on first connection. If it changes later, the app refuses to connect.
+
+## Ideas for future work
+
+- Tests for the SSH and parsing helpers; the repository has none today.
+- Support for more than one Mac, with a switcher (settings hold a single host now).
+- A way to stream the output of long-running commands instead of stopping after a minute.
+- A Linux target, since the commands rely on SSH rather than on Mac-only features for most tasks.
+- Sign the exe so Windows does not show the SmartScreen warning.
+- Translate the interface (it is English only; the README is translated).
+- Keyboard shortcuts and a clearer focus order for accessibility.
+
+*These are ideas, not promises.*

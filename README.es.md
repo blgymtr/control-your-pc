@@ -11,6 +11,20 @@ Una pequeña aplicación de escritorio discreta que funciona por SSH en tu propi
 
 ![Terminal](docs/terminal.png)
 
+*La página Terminal: un comando enviado desde el PC, su salida y la lista de comandos guardados.*
+
+## Por qué existe
+
+Trabajar en un Mac desde un PC con Windows suele implicar una ventana de escritorio remoto o una terminal configurada a mano. Control Your PC cubre las tareas pequeñas más comunes con una sola aplicación discreta: enviar un comando que también se ve ejecutarse en el Mac, mover un archivo, comprobar la batería o hacer una captura de pantalla. Solo usa las herramientas SSH que ya trae Windows y nada fuera de su propia red.
+
+## Para qué sirve
+
+- Ejecutar comandos en un Mac de la misma red sin tener que cambiar a él.
+- Mover archivos entre el PC y una carpeta del Mac, sin sobrescrituras ni borrados accidentales.
+- Vigilar un Mac que ejecuta tareas largas o hace de servidor de compilación o doméstico: batería, tiempo encendido, espacio libre, una captura.
+- Despertar, suspender o mantener despierto un Mac desde el otro lado de la habitación.
+- Pasar texto entre ambos equipos con el portapapeles, o enviar una notificación, una aplicación o un enlace al Mac.
+
 ## Qué hace
 
 | | |
@@ -21,6 +35,8 @@ Una pequeña aplicación de escritorio discreta que funciona por SSH en tu propi
 | **Pantalla** | Capturas de pantalla del monitor del Mac, opcionalmente cada 5 segundos. |
 
 ![Resumen](docs/overview.png)
+
+*La página Resumen: batería, tiempo encendido, almacenamiento, botones de energía, notificaciones, volumen y portapapeles.*
 
 ## Descarga
 
@@ -40,7 +56,11 @@ Requiere Windows 10 u 11 con el cliente OpenSSH y el runtime de WebView2. Ambos 
 
 ![Configuración](docs/setup.png)
 
+*La página Configuración: la dirección del Mac, la clave y los cuatro pasos para conectar.*
+
 ![Archivos](docs/files.png)
+
+*La página Archivos: subida y descarga entre el PC y una carpeta del Mac.*
 
 ## Privacidad
 
@@ -59,3 +79,15 @@ Requiere Windows 10 u 11 con el cliente OpenSSH y el runtime de WebView2. Ambos 
 - **No se puede acceder al Mac:** comprueba que ambos equipos estén en la misma red y que la sesión remota siga activada. Prueba con la dirección IP del Mac en lugar de su nombre.
 - **Revocar el acceso:** elimina la línea `control-your-pc` de `~/.ssh/authorized_keys` en el Mac.
 - La clave de host SSH del Mac se acepta en la primera conexión. Si cambia más adelante, la aplicación se niega a conectarse.
+
+## Ideas para el futuro
+
+- Pruebas para las funciones de SSH y de análisis; hoy el repositorio no tiene ninguna.
+- Compatibilidad con más de un Mac, con un selector (los ajustes guardan un único host).
+- Una forma de mostrar en directo la salida de comandos largos en lugar de dejar de esperar tras un minuto.
+- Un destino Linux, ya que la mayoría de las tareas dependen de SSH y no de funciones exclusivas del Mac.
+- Firmar el exe para que Windows no muestre el aviso de SmartScreen.
+- Traducir la interfaz (solo está en inglés; el README sí está traducido).
+- Atajos de teclado y un orden de foco más claro para la accesibilidad.
+
+*Son ideas, no promesas.*

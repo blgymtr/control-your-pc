@@ -11,6 +11,20 @@ Une petite application de bureau discrète qui fonctionne via SSH sur votre prop
 
 ![Terminal](docs/terminal.png)
 
+*La page Terminal : une commande envoyée depuis le PC, sa sortie et la liste des commandes enregistrées.*
+
+## Pourquoi ce projet
+
+Travailler sur un Mac depuis un PC Windows passe souvent par une fenêtre de bureau à distance ou par un terminal configuré à la main. Control Your PC prend en charge les petites tâches courantes avec une seule application discrète : envoyer une commande que l'on peut aussi voir s'exécuter sur le Mac, transférer un fichier, vérifier la batterie ou faire une capture d'écran. Elle n'utilise que les outils SSH déjà intégrés à Windows et rien en dehors de votre réseau.
+
+## À quoi ça sert
+
+- Exécuter des commandes sur un Mac du même réseau, sans avoir à y basculer.
+- Transférer des fichiers entre le PC et un dossier du Mac, sans écrasement ni suppression accidentels.
+- Surveiller un Mac qui exécute de longues tâches ou sert de serveur de build ou domestique : batterie, durée d'activité, stockage libre, capture d'écran.
+- Réveiller, mettre en veille ou maintenir éveillé un Mac depuis l'autre bout de la pièce.
+- Passer du texte d'une machine à l'autre via le presse-papiers, ou envoyer une notification, une application ou un lien au Mac.
+
 ## Ce qu'elle fait
 
 | | |
@@ -21,6 +35,8 @@ Une petite application de bureau discrète qui fonctionne via SSH sur votre prop
 | **Écran** | Captures d'écran de l'affichage du Mac, éventuellement toutes les 5 secondes. |
 
 ![Aperçu](docs/overview.png)
+
+*La page Aperçu : batterie, durée d'activité, stockage, boutons d'alimentation, notifications, volume et presse-papiers.*
 
 ## Téléchargement
 
@@ -40,7 +56,11 @@ Nécessite Windows 10 ou 11 avec le client OpenSSH et le runtime WebView2. Les d
 
 ![Configuration](docs/setup.png)
 
+*La page Configuration : l'adresse du Mac, la clé et les quatre étapes de connexion.*
+
 ![Fichiers](docs/files.png)
+
+*La page Fichiers : envoi et téléchargement entre le PC et un dossier du Mac.*
 
 ## Confidentialité
 
@@ -59,3 +79,15 @@ Nécessite Windows 10 ou 11 avec le client OpenSSH et le runtime WebView2. Les d
 - **Le Mac est injoignable :** vérifiez que les deux ordinateurs sont sur le même réseau et que la session à distance est toujours activée. Essayez l'adresse IP du Mac à la place de son nom.
 - **Révoquer l'accès :** supprimez la ligne `control-your-pc` de `~/.ssh/authorized_keys` sur le Mac.
 - La clé d'hôte SSH du Mac est approuvée lors de la première connexion. Si elle change par la suite, l'application refuse de se connecter.
+
+## Pistes pour la suite
+
+- Des tests pour les fonctions SSH et d'analyse ; le dépôt n'en contient aucun aujourd'hui.
+- La prise en charge de plusieurs Mac, avec un sélecteur (les réglages ne gardent qu'un seul hôte).
+- Un moyen d'afficher en continu la sortie des commandes longues au lieu de s'arrêter après une minute.
+- Une cible Linux, puisque la plupart des tâches reposent sur SSH et non sur des fonctions propres au Mac.
+- Signer l'exe pour que Windows n'affiche plus l'avertissement SmartScreen.
+- Traduire l'interface (elle n'existe qu'en anglais ; le README est traduit).
+- Raccourcis clavier et ordre de focus plus clair pour l'accessibilité.
+
+*Ce sont des idées, pas des promesses.*
