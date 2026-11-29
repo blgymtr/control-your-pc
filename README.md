@@ -1,4 +1,6 @@
-<p align="center"><img src="docs/icon.png" width="96" alt="Control Your PC logo"></p>
+<p align="center"><img src="docs/icon.png" width="96" height="96" alt="Control Your PC"></p>
+
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md)
 
 <h1 align="center">Control Your PC</h1>
 
